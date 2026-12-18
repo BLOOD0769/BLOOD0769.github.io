@@ -44,10 +44,16 @@
 
   /* hero */
   .hero{padding:110px 24px 80px}
+  .hero-grid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+  .portrait{position:relative;margin:0}
+  .portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);border-radius:18px;opacity:.5}
+  .portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line);filter:saturate(.9) contrast(1.03)}
+  .portrait figcaption{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(11,13,16,.8);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--text)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.portrait{order:-1;width:200px}.hero{padding-top:64px}}
   .tag{font-family:var(--mono);font-size:13px;color:var(--accent);display:inline-flex;align-items:center;gap:8px;margin-bottom:28px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
   @keyframes pulse{50%{opacity:.35}}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,104px);line-height:.95;letter-spacing:-1px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.2vw,84px);line-height:.95;letter-spacing:-1px}
   h1 em{color:var(--accent);font-style:italic}
   .lede{max-width:620px;margin-top:28px;font-size:19px;color:var(--muted)}
   .lede b{color:var(--text);font-weight:500}
@@ -155,6 +161,8 @@
 </nav>
 
 <header class="hero wrap" id="top">
+  <div class="hero-grid">
+  <div class="hero-text">
   <div class="tag"><span class="dot"></span>Open to internships &amp; full-time roles · 2027</div>
   <h1>Udit Chandel.<br>I turn <em>data</em> into<br>working systems.</h1>
   <p class="lede">Data Science undergrad at <b>MIT Bengaluru</b>. I build <b>RAG pipelines</b>, <b>deep learning models</b> you can actually inspect, and the <b>CI/CD plumbing</b> that ships them — from Bengaluru, India.</p>
@@ -176,6 +184,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
       Email
     </a>
+  </div>
+  </div>
+  <figure class="portrait">
+    <img src="profile.jpg" alt="Portrait of Udit Chandel" width="720" height="900">
+    <figcaption><span class="dot"></span>Bengaluru, IN</figcaption>
+  </figure>
   </div>
 
   <div class="stats reveal">
